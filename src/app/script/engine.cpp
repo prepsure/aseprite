@@ -446,6 +446,7 @@ Engine::Engine() : L(luaL_newstate()), m_delegate(nullptr), m_printLastResult(fa
   setfield_integer(L, "ADD", (int)gen::SelectionMode::ADD);
   setfield_integer(L, "SUBTRACT", (int)gen::SelectionMode::SUBTRACT);
   setfield_integer(L, "INTERSECT", (int)gen::SelectionMode::INTERSECT);
+  setfield_integer(L, "INVERT", (int)gen::SelectionMode::INVERT);
   lua_pop(L, 1);
 
   lua_newtable(L);

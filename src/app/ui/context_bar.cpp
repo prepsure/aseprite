@@ -2500,6 +2500,8 @@ void ContextBar::updateToolLoopModifiersIndicators(tools::ToolLoopModifiers modi
     mode = gen::SelectionMode::SUBTRACT;
   else if (int(modifiers) & int(tools::ToolLoopModifiers::kIntersectSelection))
     mode = gen::SelectionMode::INTERSECT;
+  else if (int(modifiers) & int(tools::ToolLoopModifiers::kInvertSelection))
+    mode = gen::SelectionMode::INVERT;
 
   m_selectionMode->setSelectionMode(mode);
 }

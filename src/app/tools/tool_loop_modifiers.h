@@ -17,11 +17,12 @@ enum class ToolLoopModifiers {
   kAddSelection = 0x00000002,
   kSubtractSelection = 0x00000004,
   kIntersectSelection = 0x00000008,
-  kMoveOrigin = 0x00000010,
-  kSquareAspect = 0x00000020,
-  kFromCenter = 0x00000040,
-  kRotateShape = 0x00000080,
-  kCornerRadius = 0x00000100,
+  kInvertSelection = 0x00000010, // TODO: is it ok to offset?
+  kMoveOrigin = 0x00000020,
+  kSquareAspect = 0x00000040,
+  kFromCenter = 0x00000080,
+  kRotateShape = 0x00000100,
+  kCornerRadius = 0x00000200,
 };
 
 }} // namespace app::tools

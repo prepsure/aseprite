@@ -253,6 +253,8 @@ void Param<gen::SelectionMode>::fromString(const std::string& value)
     setValue(gen::SelectionMode::SUBTRACT);
   else if (base::utf8_icmp(value, "intersect") == 0)
     setValue(gen::SelectionMode::INTERSECT);
+  else if (base::utf8_icmp(value, "invert") == 0)
+    setValue(gen::SelectionMode::INVERT);
   else
     setValue(gen::SelectionMode::DEFAULT);
 }

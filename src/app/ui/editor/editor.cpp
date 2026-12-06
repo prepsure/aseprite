@@ -1935,6 +1935,9 @@ void Editor::updateToolLoopModifiersIndicators(const bool firstFromMouseDown)
         case gen::SelectionMode::INTERSECT:
           modifiers |= int(tools::ToolLoopModifiers::kIntersectSelection);
           break;
+        case gen::SelectionMode::INVERT:
+          modifiers |= int(tools::ToolLoopModifiers::kInvertSelection);
+          break;
       }
 
       // For move tool

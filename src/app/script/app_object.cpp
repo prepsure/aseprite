@@ -447,6 +447,9 @@ int App_useTool(lua_State* L)
       case gen::SelectionMode::INTERSECT:
         params.modifiers = tools::ToolLoopModifiers::kIntersectSelection;
         break;
+      case gen::SelectionMode::INVERT:
+        params.modifiers = tools::ToolLoopModifiers::kInvertSelection;
+        break;
     }
   }
 
