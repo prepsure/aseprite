@@ -53,6 +53,7 @@ enum class KeyAction {
   AddSelection = 0x00000020,
   SubtractSelection = 0x00000040,
   IntersectSelection = 0x00000080,
+  InvertSelection = 0x000000160, // TODO: should this be some specific value?
   AutoSelectLayer = 0x00000100,
   LeftMouseButton = 0x00000200,
   RightMouseButton = 0x00000400,

@@ -20,7 +20,7 @@ namespace app {
 using namespace app::skin;
 using namespace ui;
 
-SelectionModeField::SelectionModeField() : ButtonSet(4)
+SelectionModeField::SelectionModeField() : ButtonSet(5)
 {
   auto* theme = SkinTheme::get(this);
 
@@ -28,6 +28,7 @@ SelectionModeField::SelectionModeField() : ButtonSet(4)
   addItem(theme->parts.selectionAdd(), theme->styles.selectionMode());
   addItem(theme->parts.selectionSubtract(), theme->styles.selectionMode());
   addItem(theme->parts.selectionIntersect(), theme->styles.selectionMode());
+  addItem(theme->parts.selectionInvert(), theme->styles.selectionMode());
 
   setSelectedItem((int)Preferences::instance().selection.mode());
   initTheme();
@@ -50,6 +51,11 @@ void SelectionModeField::setupTooltips(TooltipManager* tooltipManager)
   tooltipManager->addTooltipFor(
     at(3),
     key_tooltip(Strings::selection_mode_intersect().c_str(), KeyAction::IntersectSelection),
+    BOTTOM);
+
+  tooltipManager->addTooltipFor(
+    at(4),
+    key_tooltip(Strings::selection_mode_invert().c_str(), KeyAction::InvertSelection),
     BOTTOM);
 }
 
