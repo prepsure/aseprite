@@ -53,19 +53,19 @@ enum class KeyAction {
   AddSelection = 0x00000020,
   SubtractSelection = 0x00000040,
   IntersectSelection = 0x00000080,
-  InvertSelection = 0x000000160, // TODO: should this be some specific value?
-  AutoSelectLayer = 0x00000100,
-  LeftMouseButton = 0x00000200,
-  RightMouseButton = 0x00000400,
-  StraightLineFromLastPoint = 0x00000800,
-  MoveOrigin = 0x00001000,
-  SquareAspect = 0x00002000,
-  DrawFromCenter = 0x00004000,
-  ScaleFromCenter = 0x00008000,
-  AngleSnapFromLastPoint = 0x00010000,
-  RotateShape = 0x00020000,
-  FineControl = 0x00040000,
-  CornerRadius = 0x00080000,
+  InvertSelection = 0x000000100, // TODO: is this ok to offset?
+  AutoSelectLayer = 0x00000200,
+  LeftMouseButton = 0x00000400,
+  RightMouseButton = 0x00000800,
+  StraightLineFromLastPoint = 0x00001000,
+  MoveOrigin = 0x00002000,
+  SquareAspect = 0x00004000,
+  DrawFromCenter = 0x00008000,
+  ScaleFromCenter = 0x00010000,
+  AngleSnapFromLastPoint = 0x00020000,
+  RotateShape = 0x00040000,
+  FineControl = 0x00080000,
+  CornerRadius = 0x00100000,
 };
 
 enum class WheelAction {
