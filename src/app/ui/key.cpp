@@ -82,6 +82,10 @@ const std::vector<KeyShortcutAction>& actions()
        I18N_KEY(intersect_selection),
        app::KeyAction::IntersectSelection,
        app::KeyContext::SelectionTool        },
+      { "InvertSelection",
+       I18N_KEY(invert_selection),
+       app::KeyAction::InvertSelection,
+       app::KeyContext::SelectionTool        },
       { "AutoSelectLayer",
        I18N_KEY(auto_select_layer),
        app::KeyAction::AutoSelectLayer,
@@ -386,7 +390,8 @@ Key::Key(const KeyAction action, const KeyContext keyContext)
     case KeyAction::ScaleFromCenter:           m_keycontext = KeyContext::ScalingSelection; break;
     case KeyAction::AddSelection:
     case KeyAction::SubtractSelection:
-    case KeyAction::IntersectSelection:        m_keycontext = KeyContext::SelectionTool; break;
+    case KeyAction::IntersectSelection:
+    case KeyAction::InvertSelection:           m_keycontext = KeyContext::SelectionTool; break;
     case KeyAction::AutoSelectLayer:           m_keycontext = KeyContext::MoveTool; break;
     case KeyAction::StraightLineFromLastPoint:
     case KeyAction::AngleSnapFromLastPoint:    m_keycontext = KeyContext::FreehandTool; break;

@@ -532,6 +532,9 @@
       <key command="SelectTile">
         <param name="mode" value="intersect" />
       </key>
+      <key command="SelectTile">
+        <param name="mode" value="invert" />
+      </key>
       <key command="ChangePixelFormat">
         <param name="format" value="rgb" />
       </key>
@@ -669,6 +672,7 @@
       <key action="AddSelection" shortcut="Shift" />
       <key action="SubtractSelection" shortcut="Alt+Shift" />
       <key action="IntersectSelection" shortcut="Ctrl+Shift" />
+      <key action="InvertSelection" shortcut="Ctrl+Alt+Shift" /> <!-- TODO can't invoke this -->
 
       <!-- Modifiers for move tool -->
       <key action="AutoSelectLayer" shortcut="Ctrl" mac="Cmd" />
