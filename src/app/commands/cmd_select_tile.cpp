@@ -91,7 +91,7 @@ void SelectTileCommand::onExecute(Context* ctx)
       case gen::SelectionMode::ADD:       mask->add(gridBounds); break;
       case gen::SelectionMode::SUBTRACT:  mask->subtract(gridBounds); break;
       case gen::SelectionMode::INTERSECT: mask->intersect(gridBounds); break;
-      case gen::SelectionMode::INVERT: mask->invert(gridBounds); break;
+      case gen::SelectionMode::INVERT:    mask->invert(gridBounds); break;
     }
   }
 
