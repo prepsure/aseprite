@@ -110,7 +110,7 @@ std::string SelectTileCommand::onGetFriendlyName() const
     case gen::SelectionMode::ADD:       text = Strings::commands_SelectTile_Add(); break;
     case gen::SelectionMode::SUBTRACT:  text = Strings::commands_SelectTile_Subtract(); break;
     case gen::SelectionMode::INTERSECT: text = Strings::commands_SelectTile_Intersect(); break;
-    case gen::SelectionMode::INVERT: text = Strings::commands_SelectTile_Invert(); break;
+    case gen::SelectionMode::INVERT:    text = Strings::commands_SelectTile_Invert(); break;
     default:                            text = Strings::commands_SelectTile(); break;
   }
   return text;
