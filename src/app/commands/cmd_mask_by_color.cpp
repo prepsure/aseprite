@@ -184,6 +184,10 @@ static Mask* generateMask(const Mask& origMask,
         mask->intersect(origMask);
         break;
       }
+      case gen::SelectionMode::INVERT: {
+        mask->invert(origMask);
+        break;
+      }
     }
   }
 

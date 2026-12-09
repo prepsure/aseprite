@@ -87,10 +87,12 @@ public:
   void add(const doc::Mask& mask);
   void subtract(const doc::Mask& mask);
   void intersect(const doc::Mask& mask);
+  void invert(const doc::Mask& mask);
 
   void add(const gfx::Rect& bounds);
   void subtract(const gfx::Rect& bounds);
   void intersect(const gfx::Rect& bounds);
+  void invert(const gfx::Rect& bounds);
 
   void byColor(const Image* image, int color, int fuzziness);
   void crop(const Image* image);

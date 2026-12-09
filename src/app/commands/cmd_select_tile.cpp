@@ -53,6 +53,8 @@ void SelectTileCommand::onLoadParams(const Params& params)
     m_mode = gen::SelectionMode::SUBTRACT;
   else if (mode == "intersect")
     m_mode = gen::SelectionMode::INTERSECT;
+  else if (mode == "invert")
+    m_mode = gen::SelectionMode::INVERT;
   else
     m_mode = gen::SelectionMode::DEFAULT;
 }
@@ -89,6 +91,7 @@ void SelectTileCommand::onExecute(Context* ctx)
       case gen::SelectionMode::ADD:       mask->add(gridBounds); break;
       case gen::SelectionMode::SUBTRACT:  mask->subtract(gridBounds); break;
       case gen::SelectionMode::INTERSECT: mask->intersect(gridBounds); break;
+      case gen::SelectionMode::INVERT: mask->invert(gridBounds); break;
     }
   }
 

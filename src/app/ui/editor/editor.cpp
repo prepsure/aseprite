@@ -1864,7 +1864,8 @@ void Editor::updateToolLoopModifiersIndicators(const bool firstFromMouseDown)
                     (int(tools::ToolLoopModifiers::kReplaceSelection) |
                      int(tools::ToolLoopModifiers::kAddSelection) |
                      int(tools::ToolLoopModifiers::kSubtractSelection) |
-                     int(tools::ToolLoopModifiers::kIntersectSelection)));
+                     int(tools::ToolLoopModifiers::kIntersectSelection) |
+                     int(tools::ToolLoopModifiers::kInvertSelection)));
 
       tools::Tool* tool = atm->selectedTool();
       tools::Controller* controller = (tool ? tool->getController(0) : nullptr);
@@ -1921,6 +1922,9 @@ void Editor::updateToolLoopModifiersIndicators(const bool firstFromMouseDown)
       }
       else if (int(action & KeyAction::AddSelection)) {
         mode = gen::SelectionMode::ADD;
+      }
+      else if (int(action & KeyAction::InvertSelection)) {
+        mode = gen::SelectionMode::INVERT;
       }
       switch (mode) {
         case gen::SelectionMode::DEFAULT:

@@ -235,6 +235,11 @@ void Mask::intersect(const doc::Mask& mask)
   for_each_mask_pixel(*this, mask, [](color_t a, color_t b) -> color_t { return a & b; });
 }
 
+void Mask::invert(const doc::Mask& mask)
+{
+  for_each_mask_pixel(*this, mask, [](color_t a, color_t b) -> color_t { return a ^ b; });
+}
+
 void Mask::add(const gfx::Rect& bounds)
 {
   if (m_freezes == 0)
@@ -289,6 +294,11 @@ void Mask::intersect(const gfx::Rect& bounds)
   m_bounds = newBounds;
 
   shrink();
+}
+
+void Mask::invert(const gfx::Rect& bounds)
+{
+  // TODO
 }
 
 void Mask::byColor(const Image* src, int color, int fuzziness)

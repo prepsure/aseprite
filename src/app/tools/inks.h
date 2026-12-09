@@ -430,6 +430,7 @@ class SelectionInk : public BaseInk {
   bool m_modify_selection;
   Mask m_mask;
   Mask m_intersectMask;
+  Mask m_inversionMask;
   Rect m_maxBounds;
 
 public:
@@ -459,6 +460,9 @@ public:
       }
       else if ((modifiers & int(ToolLoopModifiers::kIntersectSelection)) != 0) {
         m_intersectMask.add(rc);
+      }
+      else if ((modifiers & int(ToolLoopModifiers::kInvertSelection)) != 0) {
+        m_inversionMask.add(rc);
       }
 
       m_maxBounds |= rc;
@@ -492,11 +496,21 @@ public:
         m_intersectMask.clear();
         m_intersectMask.reserve(loop->sprite()->bounds());
       }
+
+      if ((modifiers & int(ToolLoopModifiers::kInvertSelection)) != 0) {
+        m_inversionMask.clear();
+        m_inversionMask.reserve(loop->sprite()->bounds());
+      }
     }
     else {
       if ((modifiers & int(ToolLoopModifiers::kIntersectSelection)) != 0) {
         m_mask.intersect(m_intersectMask);
         m_intersectMask.clear();
+      }
+
+      if ((modifiers & int(ToolLoopModifiers::kInvertSelection)) != 0) {
+        m_mask.invert(m_inversionMask);
+        m_inversionMask.clear();
       }
 
       // We can intersect the used bounds in inkHline() calls to
