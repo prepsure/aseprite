@@ -298,7 +298,15 @@ void Mask::intersect(const gfx::Rect& bounds)
 
 void Mask::invert(const gfx::Rect& bounds)
 {
-  // TODO
+  if (!m_bitmap)
+    return;
+
+  Mask boundsMask{};
+  boundsMask.replace(bounds);
+
+  this->invert(boundsMask);
+
+  shrink();
 }
 
 void Mask::byColor(const Image* src, int color, int fuzziness)
